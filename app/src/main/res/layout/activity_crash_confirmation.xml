@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:layout_gravity="center"
+    android:background="@android:color/white"
+    tools:context=".CrashConfirmationActivity">
+
+    <TextView
+        android:id="@+id/textview_confirm_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Crash Detected!"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="16dp"/>
+
+    <TextView
+        android:id="@+id/textview_confirm_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="A potential crash has been detected. We will report it to emergency services automatically."
+        android:textSize="16sp"
+        android:layout_marginBottom="16dp"
+        android:gravity="center_horizontal"/>
+
+    <TextView
+        android:id="@+id/textview_countdown"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:text="Sending in 10s..."
+        android:textSize="18sp"
+        android:textColor="@color/design_default_color_primary"
+        android:layout_marginBottom="24dp"/>
+
+    <Button
+        android:id="@+id/button_cancel_report"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Cancel Report" />
+
+</LinearLayout>
