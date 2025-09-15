@@ -13,6 +13,7 @@ class SettingsActivity : AppCompatActivity() {
     private val keyCarNumber = "CarNumber" // Will be used as LicensePlate
     private val keyBloodGroup = "BloodGroup"
     private val keyPassengerCount = "PassengerCount"
+    private val keyBaseUrl = "BaseUrl" // New key for Base URL
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -26,9 +27,10 @@ class SettingsActivity : AppCompatActivity() {
             val carNumber = binding.editTextDetail2.text.toString()
             val bloodGroup = binding.editTextDetail3.text.toString()
             val passengerCountStr = binding.editTextPassengerCount.text.toString()
+            val baseUrl = binding.editTextBaseUrl.text.toString() // Get Base URL
 
-            if (name.isBlank() || carNumber.isBlank() || bloodGroup.isBlank() || passengerCountStr.isBlank()) {
-                Toast.makeText(this, "Please fill all details", Toast.LENGTH_SHORT).show()
+            if (name.isBlank() || carNumber.isBlank() || bloodGroup.isBlank() || passengerCountStr.isBlank() || baseUrl.isBlank()) { // Added baseUrl to check
+                Toast.makeText(this, "Please fill all details, including Base URL", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
             
@@ -38,7 +40,8 @@ class SettingsActivity : AppCompatActivity() {
                     Toast.makeText(this, "Passenger count cannot be negative", Toast.LENGTH_SHORT).show()
                     return@setOnClickListener
                 }
-                saveSettings(name, carNumber, bloodGroup, passengerCount)
+                // Consider adding URL validation for baseUrl if needed
+                saveSettings(name, carNumber, bloodGroup, passengerCount, baseUrl) // Pass baseUrl
                 Toast.makeText(this, "Details Saved!", Toast.LENGTH_SHORT).show()
                 finish() 
             } catch (e: NumberFormatException) {
@@ -52,18 +55,23 @@ class SettingsActivity : AppCompatActivity() {
         binding.editTextDetail1.setText(sharedPref.getString(keyName, ""))
         binding.editTextDetail2.setText(sharedPref.getString(keyCarNumber, ""))
         binding.editTextDetail3.setText(sharedPref.getString(keyBloodGroup, ""))
-        // Load passenger count, default to 1 if not set or invalid
+        
         val passengerCount = sharedPref.getInt(keyPassengerCount, 1)
         binding.editTextPassengerCount.setText(passengerCount.toString())
+        
+        // Load Base URL, use default from strings.xml if not found
+        val defaultBaseUrl = getString(R.string.preference_base_url_default)
+        binding.editTextBaseUrl.setText(sharedPref.getString(keyBaseUrl, defaultBaseUrl))
     }
 
-    private fun saveSettings(name: String, carNumber: String, bloodGroup: String, passengerCount: Int) {
+    private fun saveSettings(name: String, carNumber: String, bloodGroup: String, passengerCount: Int, baseUrl: String) { // Added baseUrl parameter
         val sharedPref = getSharedPreferences(prefsName, MODE_PRIVATE) ?: return
         with (sharedPref.edit()) {
             putString(keyName, name)
-            putString(keyCarNumber, carNumber) // This is our license_plate
+            putString(keyCarNumber, carNumber)
             putString(keyBloodGroup, bloodGroup)
             putInt(keyPassengerCount, passengerCount)
+            putString(keyBaseUrl, baseUrl) // Save Base URL
             apply()
         }
     }

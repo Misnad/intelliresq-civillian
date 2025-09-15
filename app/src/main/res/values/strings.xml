@@ -1,4 +1,8 @@
 <resources>
     <string name="app_name">IntelliresQ</string>
     <string name="title_activity_maps">IntelliresQ</string>
+    <string name="preference_base_url_key">base_url</string>
+    <string name="preference_base_url_title">Server Base URL</string>
+    <string name="preference_base_url_summary">Set the base URL for the API server</string>
+    <string name="preference_base_url_default">http://192.168.0.15:8000/</string>
 </resources>

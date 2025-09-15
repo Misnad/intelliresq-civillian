@@ -53,7 +53,7 @@ class CrashConfirmationActivity : AppCompatActivity() {
         binding = ActivityCrashConfirmationBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        crashApiService = CrashRetrofitClient.instance
+        crashApiService = CrashRetrofitClient.getApiService(this) // Changed here
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(this)
 
         window.setLayout(
