@@ -1,0 +1,7 @@
+<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
+    <EditTextPreference
+        app:key="@string/preference_base_url_key"
+        app:title="@string/preference_base_url_title"
+        app:summary="@string/preference_base_url_summary"
+        app:defaultValue="@string/preference_base_url_default" />
+</PreferenceScreen>
